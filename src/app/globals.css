@@ -3,25 +3,35 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bjp-blue: #1a365d;
+  --bjp-red: #c53030;
+  --bjp-gold: #d69e2e;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  color: #1a202c;
+  background: #ffffff;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .section-padding {
+    @apply px-6 py-16 md:px-12 lg:px-24 lg:py-24;
+  }
+  .btn-primary {
+    @apply bg-[#c53030] hover:bg-[#9b2c2c] text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105;
+  }
+  .btn-secondary {
+    @apply bg-[#1a365d] hover:bg-[#2a4a7f] text-white font-bold py-3 px-8 rounded-lg transition-all duration-300;
+  }
+  .stat-number {
+    @apply text-4xl md:text-5xl font-extrabold text-white;
+  }
+  .stat-label {
+    @apply text-sm md:text-base text-gray-200 mt-1;
   }
 }
